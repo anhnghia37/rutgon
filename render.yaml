@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ziplink
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BASE_URL
+        sync: false   # Điền URL của bạn sau khi deploy
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: ziplink-data
+      mountPath: /var/data
+      sizeGB: 1
